@@ -42,7 +42,8 @@ steps:
   inputs:
     command: 'custom'
     custom: 'tool'
-    arguments: 'install -g gitversion.tool'
+    # GitVersion 7 requires the .NET 10 SDK, pin to the last version supporting the .NET 8 SDK
+    arguments: 'install -g gitversion.tool --version 6.8.2'
 
 - task: DotNetCoreCLI@2
   displayName: 'Show GitVersion Version'
