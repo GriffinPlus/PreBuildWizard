@@ -98,7 +98,7 @@ namespace GriffinPlus.PreBuildWizard
 			{
 				var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
 				await using (fs.ConfigureAwait(false))
-				using (var reader = new StreamReader(fs, true))
+				using (var reader = new StreamReader(fs, TextFileEncoding.Utf8WithoutBom, true))
 				{
 					string template = await reader.ReadToEndAsync().ConfigureAwait(false);
 					encoding = reader.CurrentEncoding;

@@ -63,19 +63,11 @@ namespace GriffinPlus.PreBuildWizard
 		/// <param name="path">Path of the file to process.</param>
 		public async Task ProcessAsync(AppCore appCore, string path)
 		{
-			// detect encoding of the file
-			Encoding encoding;
-			var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-			await using (fs.ConfigureAwait(false))
-			using (var reader = new StreamReader(fs, true))
-			{
-				await reader.ReadToEndAsync().ConfigureAwait(false);
-				encoding = reader.CurrentEncoding;
-			}
-
-			// load CSPROJ file into an xml document
+			// load CSPROJ file into an xml document and detect its encoding
 			var doc = new XmlDocument { PreserveWhitespace = true };
 			doc.Load(path);
+			Encoding encoding = TextFileEncoding.DetectXml(path, doc);
+			bool modified = false;
 
 			if (IsNewCsProj(doc))
 			{
@@ -116,6 +108,7 @@ namespace GriffinPlus.PreBuildWizard
 						{
 							sLog.Write(LogLevel.Notice, "Patching <Version> element to '{0}'.", appCore.Version);
 							node.InnerText = appCore.Version;
+							modified = true;
 						}
 						else
 						{
@@ -130,6 +123,7 @@ namespace GriffinPlus.PreBuildWizard
 						{
 							sLog.Write(LogLevel.Notice, "Patching <AssemblyVersion> element to '{0}'.", appCore.AssemblyVersion);
 							node.InnerText = appCore.AssemblyVersion;
+							modified = true;
 						}
 						else
 						{
@@ -144,6 +138,7 @@ namespace GriffinPlus.PreBuildWizard
 						{
 							sLog.Write(LogLevel.Notice, "Patching <FileVersion> element to '{0}'.", appCore.FileVersion);
 							node.InnerText = appCore.FileVersion;
+							modified = true;
 						}
 						else
 						{
@@ -158,6 +153,7 @@ namespace GriffinPlus.PreBuildWizard
 						{
 							sLog.Write(LogLevel.Notice, "Patching <PackageVersion> element to '{0}'.", appCore.PackageVersion);
 							node.InnerText = appCore.PackageVersion;
+							modified = true;
 						}
 						else
 						{
@@ -173,6 +169,7 @@ namespace GriffinPlus.PreBuildWizard
 						{
 							sLog.Write(LogLevel.Notice, "Patching <InformationalVersion> element to '{0}'.", appCore.InformationalVersion);
 							node.InnerText = appCore.InformationalVersion;
+							modified = true;
 						}
 						else
 						{
@@ -187,26 +184,12 @@ namespace GriffinPlus.PreBuildWizard
 				throw new NotSupportedException("The file format is not supported.");
 			}
 
-			// save CSPROJ file
-			// (can change the original encoding of the file)
-			doc.Save(path);
-
-			// change the encoding of the file to the initial encoding
-			fs = new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
-			await using (fs.ConfigureAwait(false))
+			// save CSPROJ file with its initial encoding, if it was patched
+			// (XmlDocument.Save() takes the encoding from the XML declaration and adds a byte order mark for UTF-8,
+			// XmlDocument.Save(TextWriter) rewrites the XML declaration, OuterXml keeps the document as loaded)
+			if (modified)
 			{
-				string content;
-				using (var reader = new StreamReader(fs, null, true, -1, true))
-				{
-					content = await reader.ReadToEndAsync().ConfigureAwait(false);
-				}
-
-				fs.Position = 0;
-
-				await using (var writer = new StreamWriter(fs, encoding))
-				{
-					await writer.WriteAsync(content).ConfigureAwait(false);
-				}
+				await File.WriteAllTextAsync(path, doc.OuterXml, encoding).ConfigureAwait(false);
 			}
 		}
 

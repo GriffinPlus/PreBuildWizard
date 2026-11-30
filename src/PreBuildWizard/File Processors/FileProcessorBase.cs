@@ -96,7 +96,8 @@ namespace GriffinPlus.PreBuildWizard
 				string data;
 				Encoding encoding;
 				mLog.Write(LogLevel.Trace, "Loading file {0}.", path);
-				using (var reader = new StreamReader(fs))
+				// leave the stream open, it is needed to write the changed file
+				using (var reader = new StreamReader(fs, TextFileEncoding.Utf8WithoutBom, true, -1, true))
 				{
 					data = await reader.ReadToEndAsync().ConfigureAwait(false);
 					encoding = reader.CurrentEncoding;

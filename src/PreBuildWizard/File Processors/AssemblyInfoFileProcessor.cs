@@ -78,7 +78,7 @@ namespace GriffinPlus.PreBuildWizard
 				// replace occurrences of version strings
 				var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
 				await using (fs.ConfigureAwait(false))
-				using (var reader = new StreamReader(fs, true))
+				using (var reader = new StreamReader(fs, TextFileEncoding.Utf8WithoutBom, true))
 				{
 					content = await reader.ReadToEndAsync().ConfigureAwait(false);
 					encoding = reader.CurrentEncoding;

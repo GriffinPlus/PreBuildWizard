@@ -93,6 +93,7 @@ namespace GriffinPlus.PreBuildWizard
 			};
 
 			doc.Load(path);
+			Encoding encoding = TextFileEncoding.DetectXml(path, doc);
 			var xmlNamespaceManager = new XmlNamespaceManager(doc.NameTable);
 
 			XmlElement rootNode = doc.DocumentElement;
@@ -207,7 +208,9 @@ namespace GriffinPlus.PreBuildWizard
 					sLog.Write(LogLevel.Warning, "Missing assembly version.");
 				}
 
-				doc.Save(path);
+				// save with the initial encoding
+				// (XmlDocument.Save() takes the encoding from the XML declaration and adds a byte order mark for UTF-8)
+				File.WriteAllText(path, doc.OuterXml, encoding);
 
 				// processing completed...
 				isCompleted = true;
@@ -234,7 +237,8 @@ namespace GriffinPlus.PreBuildWizard
 					sLog.Write(LogLevel.Warning, "Missing assembly version.");
 				}
 
-				doc.Save(path);
+				// save with the initial encoding (see above)
+				File.WriteAllText(path, doc.OuterXml, encoding);
 
 				// processing completed...
 				isCompleted = true;
