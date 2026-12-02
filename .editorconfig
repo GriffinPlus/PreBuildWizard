@@ -1,0 +1,154 @@
+# ===================================================
+# Shared baseline, owned by the build.vs repository (https://github.com/GriffinPlus/build.vs).
+# Consumer repos receive a copy at their root on every build — never edit the copy, change build.vs instead.
+# Repository-specific additions go into a nested .editorconfig (e.g. src/.editorconfig) WITHOUT root = true;
+# EditorConfig merges it with this file, and the nearer file wins on conflicts.
+# ===================================================
+
+# ===================================================
+# Root configuration
+# ===================================================
+root = true
+
+# ===================================================
+# Universal editor settings
+# ===================================================
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+tab_width = 4
+
+# ===================================================
+# Binary files: never treat as text
+# ===================================================
+# The universal [*] settings would otherwise apply to binary files that are part of a project (e.g. ICC profiles
+# as test data), and tools that honor them (code cleanup) rewrite the bytes as text and corrupt the file.
+[*.{icc,icm,pdf,png,jpg,jpeg,gif,bmp,tif,tiff,ico,zip,7z,dll,exe,pdb,snk,pfx,ttf,otf,woff,woff2}]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+indent_style = unset
+indent_size = unset
+tab_width = unset
+
+# ===================================================
+# Markdown files: preserve trailing spaces
+# ===================================================
+[*.md]
+trim_trailing_whitespace = false
+
+# ===================================================
+# File-type specific overrides
+# ===================================================
+[*.{json,jsonc,yml,yaml}]
+indent_style = space
+indent_size = 2
+
+[*.{js,ts}]
+quote_type = single
+
+# Windows PowerShell 5.1 reads files without a BOM as ANSI, which corrupts non-ASCII characters.
+# TODO(PowerShell 7): Remove this section once all scripts run on PowerShell 7, which reads UTF-8 without a BOM.
+[*.{ps1,psm1,psd1}]
+charset = utf-8-bom
+
+# cmd.exe mis-parses labels and goto in batch files with LF line endings.
+[*.{bat,cmd}]
+end_of_line = crlf
+
+[*.{cs,csproj,vb,vbproj,fs,fsi,fsx,fsproj,props,targets,razor,cshtml}]
+indent_style = tab
+indent_size = 4
+tab_width = 4
+max_line_length = 140
+
+# XML-based files use tabs like the ReSharper XML formatter.
+[*.{xml,xaml,resx,config,nuspec,html,css,js,sql}]
+indent_style = tab
+indent_size = 4
+tab_width = 4
+max_line_length = 140
+
+# The NuGet package manager writes this file with 2-space indentation.
+# Keep it that way, so code formatters (e.g. ReSharper) do not convert it to tabs.
+[Directory.Packages.props]
+indent_style = space
+indent_size = 2
+
+# ===================================================
+# Test projects: xUnit v3 analyzer adjustments
+# ===================================================
+[**Tests/**.cs]
+# xUnit1051: "Use TestContext.Current.CancellationToken for responsive test cancellation."
+# Downgraded to suggestion because many tests intentionally control their CancellationToken
+# (e.g., cancellation-behavior tests, timeout tests). The global safety net in
+# xunit.runner.json (longRunningTestSeconds: 10) already catches runaway tests.
+dotnet_diagnostic.xUnit1051.severity = suggestion
+
+# xUnit2013: "Do not use equality check to check for collection size."
+# Downgraded to suggestion because Assert.Equal(expectedCount, collection.Count) is
+# preferred when tests verify a specific count alongside full element assertions —
+# Assert.Single() only covers count == 1 and loses the explicit count context.
+dotnet_diagnostic.xUnit2013.severity = suggestion
+
+# CA2263: "Prefer the generic overload."
+# Tests for non-generic API surface (e.g. Register(string, Type)) intentionally
+# call the non-generic overload to validate its behavior; flagging that is
+# noise rather than signal.
+dotnet_diagnostic.CA2263.severity = none
+
+# Field naming (see csharp.instructions.md, "Field Naming"); Griffin+ convention, mirrors ReSharper.DotSettings.
+# Roslyn orders rules by specificity, so const wins over the general static and instance rules.
+[*.cs]
+dotnet_diagnostic.IDE1006.severity = warning
+
+# Access modifiers are always explicit (see csharp.instructions.md, "Type Choices"); interface members stay implicit.
+dotnet_style_require_accessibility_modifiers = for_non_interface_members
+dotnet_diagnostic.IDE0040.severity = warning
+
+# The braces of a case block sit at the level of the case label, its contents one level deeper. The Roslyn default
+# (true) would indent the braces as well, so `dotnet format` and Format Document would re-indent every case block.
+csharp_indent_case_contents_when_block = false
+
+# CA1716: "Identifiers should not match keywords." The rule checks the keywords of all .NET languages, so VB-only
+# words like `Shared`, `Namespace` or `AddHandler` would force awkward renames of namespaces and members although
+# no VB consumer exists. Only parameters stay checked — named arguments are the one place where a keyword clash
+# also hurts C# callers (e.g. `@namespace:`).
+dotnet_code_quality.CA1716.analyzed_symbol_kinds = Parameter
+
+dotnet_naming_rule.constant_fields_pascal.severity = warning
+dotnet_naming_rule.constant_fields_pascal.symbols = constant_fields
+dotnet_naming_rule.constant_fields_pascal.style = pascal_case
+dotnet_naming_symbols.constant_fields.applicable_kinds = field
+dotnet_naming_symbols.constant_fields.applicable_accessibilities = *
+dotnet_naming_symbols.constant_fields.required_modifiers = const
+
+dotnet_naming_rule.private_static_fields_s_prefix.severity = warning
+dotnet_naming_rule.private_static_fields_s_prefix.symbols = private_static_fields
+dotnet_naming_rule.private_static_fields_s_prefix.style = s_pascal_case
+dotnet_naming_symbols.private_static_fields.applicable_kinds = field
+dotnet_naming_symbols.private_static_fields.applicable_accessibilities = private
+dotnet_naming_symbols.private_static_fields.required_modifiers = static
+
+dotnet_naming_rule.private_instance_fields_m_prefix.severity = warning
+dotnet_naming_rule.private_instance_fields_m_prefix.symbols = private_instance_fields
+dotnet_naming_rule.private_instance_fields_m_prefix.style = m_pascal_case
+dotnet_naming_symbols.private_instance_fields.applicable_kinds = field
+dotnet_naming_symbols.private_instance_fields.applicable_accessibilities = private
+
+dotnet_naming_rule.non_private_fields_pascal.severity = warning
+dotnet_naming_rule.non_private_fields_pascal.symbols = non_private_fields
+dotnet_naming_rule.non_private_fields_pascal.style = pascal_case
+dotnet_naming_symbols.non_private_fields.applicable_kinds = field
+dotnet_naming_symbols.non_private_fields.applicable_accessibilities = public, internal, protected, protected_internal, private_protected
+
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+dotnet_naming_style.s_pascal_case.capitalization = pascal_case
+dotnet_naming_style.s_pascal_case.required_prefix = s
+dotnet_naming_style.m_pascal_case.capitalization = pascal_case
+dotnet_naming_style.m_pascal_case.required_prefix = m
