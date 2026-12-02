@@ -56,7 +56,7 @@ LicenseCollector `
 	-Configuration "Release" `
 	-Platform "AnyCPU" `
 	-TemplatePath "$LicenseTemplatePath" `
-	-OutputPath "$ScriptDir\_build\.out\PreBuildWizard\AnyCPU.Release\net5.0\THIRD_PARTY_NOTICES" `
+	-OutputPath "$ScriptDir\_build\.out\PreBuildWizard\AnyCPU.Release\net11.0\THIRD_PARTY_NOTICES" `
 	-PauseOnError
 
 Read-Host "Press ANY key..."

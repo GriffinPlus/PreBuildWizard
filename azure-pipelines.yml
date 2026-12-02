@@ -14,14 +14,14 @@ variables:
   buildPlatform: 'AnyCPU'
   buildConfiguration: 'Release'
   # runtime identifiers (see https://docs.microsoft.com/en-us/dotnet/core/rid-catalog)
-  targets: 'win10-x86,win10-x64'
+  targets: 'win-x86,win-x64'
 
 steps:
 - task: UseDotNet@2
-  displayName: 'Use .NET 5.0 SDK'
+  displayName: 'Use .NET 11.0 SDK'
   inputs:
     packageType: 'sdk'
-    version: '5.0.x'
+    version: '11.0.x'
     installationPath: '$(Agent.ToolsDirectory)/dotnet'
 
 # needed for GitVersion only
@@ -71,13 +71,13 @@ steps:
     dotnet publish `
     -c $(buildConfiguration) `
     -o "$(Build.ArtifactStagingDirectory)/portable" `
-    /p:TargetFramework=net5.0
+    /p:TargetFramework=net11.0
     foreach ($target in '$(targets)'.Split(',')) {
         dotnet publish `
             -c $(buildConfiguration) `
             -r $target `
             -o "$(Build.ArtifactStagingDirectory)/standalone/$target" `
-            /p:TargetFramework=net5.0 `
+            /p:TargetFramework=net11.0 `
             /p:PublishSingleFile=true
     }
   displayName: Build

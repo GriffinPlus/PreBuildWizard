@@ -52,7 +52,7 @@ namespace GriffinPlus.PreBuildWizard
 		}
 
 		/// <summary>
-		/// Exit codes returned by the the application.
+		/// Exit codes returned by the application.
 		/// </summary>
 		internal enum ExitCode
 		{
@@ -170,7 +170,7 @@ namespace GriffinPlus.PreBuildWizard
 						}
 						catch (Exception ex)
 						{
-							sLog.Write(LogLevel.Notice, "The specified pattern ({0}) is malformed. Expecting a wildcard pattern.", pattern);
+							sLog.Write(LogLevel.Notice, "The specified pattern ({0}) is malformed. Expecting a wildcard pattern. Exception: {1}", pattern, ex.ToString());
 							return ExitCode.ArgumentError;
 						}
 					}
