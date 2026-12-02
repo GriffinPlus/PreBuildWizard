@@ -1,0 +1,10 @@
+# Commits that git blame skips, typically bulk formatting or encoding changes without functional impact.
+#
+# Enable once per clone:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+#
+# Only full 40-character hashes of commits on master are listed here. A hash changes when a commit is rebased or
+# squashed, so add a commit only after it has been merged.
+
+# chore(build): Normalize text files to UTF-8 without BOM and LF
+9b9ff119158a5dc8084a15beab7e033fa9fc9be8
