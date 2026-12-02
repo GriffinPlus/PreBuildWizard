@@ -10,7 +10,7 @@ pool:
   vmImage: 'windows-latest'
 
 variables:
-  solution: '**/*.sln'
+  solution: '**/*.slnx'
   buildPlatform: 'AnyCPU'
   buildConfiguration: 'Release'
   # runtime identifiers (see https://docs.microsoft.com/en-us/dotnet/core/rid-catalog)
@@ -86,7 +86,7 @@ steps:
     $ErrorActionPreference = "Stop"
     Import-Module "$(Build.SourcesDirectory)/build.vs/LicenseCollector.psm1"
     LicenseCollector `
-        -SolutionPath "PreBuildWizard.sln" `
+        -SolutionPath "PreBuildWizard.slnx" `
         -Configuration "$(buildConfiguration)" `
         -Platform "$(buildPlatform)" `
         -TemplatePath "$(Build.SourcesDirectory)/THIRD_PARTY_NOTICES.template" `

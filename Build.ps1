@@ -15,7 +15,7 @@ Import-Module "$ScriptDir\build.vs\LicenseCollector.psm1"
 # #################################
 
 [String]  $ProductName          = "PreBuildWizard"
-[String]  $SolutionPath         = "$ScriptDir\PreBuildWizard.sln"
+[String]  $SolutionPath         = "$ScriptDir\PreBuildWizard.slnx"
 [String]  $LicenseTemplatePath  = "$ScriptDir\THIRD_PARTY_NOTICES.template"
 
 $MsbuildConfigurations = @('Debug','Release')
