@@ -1,4 +1,4 @@
-﻿using namespace System::Reflection;
+using namespace System::Reflection;
 
 [assembly: AssemblyCompany("Griffin+")];
 [assembly: AssemblyProduct("Griffin+ PreBuildWizard")];

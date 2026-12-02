@@ -1,4 +1,4 @@
-﻿@using RazorLight
+@using RazorLight
 @using GriffinPlus.LicenseCollector
 @using System.Collections.Generic
 @inherits RazorLight.TemplatePage<List<PackageLicenseInfo>>

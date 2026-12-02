@@ -1,4 +1,4 @@
-[String]$ScriptDir = Split-Path $Script:MyInvocation.MyCommand.Path
+﻿[String]$ScriptDir = Split-Path $Script:MyInvocation.MyCommand.Path
 $ErrorActionPreference = "Stop"
 
 Import-Module "$ScriptDir\build.vs\GitVersion.psm1"

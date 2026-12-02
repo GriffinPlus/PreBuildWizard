@@ -1,4 +1,4 @@
-﻿.\CommandLine.dll
+.\CommandLine.dll
 .\GriffinPlus.Lib.Common.dll
 .\GriffinPlus.Lib.Logging.dll
 .\GriffinPlus.Lib.Logging.Interface.dll

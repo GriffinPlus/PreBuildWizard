@@ -1,0 +1,7 @@
+# Text files are stored and checked out with LF on every machine, regardless of core.autocrlf.
+# Must stay first: later rules (binary, LFS) override it for their paths.
+* text=auto eol=lf
+
+# cmd.exe mis-parses labels and goto in batch files with LF line endings.
+*.bat text eol=crlf
+*.cmd text eol=crlf
