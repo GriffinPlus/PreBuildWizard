@@ -14,11 +14,9 @@
 .\PreBuildWizard.dll.config
 .\PreBuildWizard.exe
 .\PreBuildWizard.pdb
-.\PreBuildWizard.runtimeconfig.dev.json
 .\PreBuildWizard.runtimeconfig.json
 .\PreBuildWizard.xml
 .\RazorLight.dll
-.\System.Diagnostics.EventLog.dll
 .\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
 .\cs\Microsoft.CodeAnalysis.resources.dll
 .\de\Microsoft.CodeAnalysis.CSharp.resources.dll
@@ -39,6 +37,7 @@
 .\pt-BR\Microsoft.CodeAnalysis.resources.dll
 .\refs\Microsoft.AspNetCore.Antiforgery.dll
 .\refs\Microsoft.AspNetCore.Authentication.Abstractions.dll
+.\refs\Microsoft.AspNetCore.Authentication.BearerToken.dll
 .\refs\Microsoft.AspNetCore.Authentication.Cookies.dll
 .\refs\Microsoft.AspNetCore.Authentication.Core.dll
 .\refs\Microsoft.AspNetCore.Authentication.dll
@@ -47,6 +46,7 @@
 .\refs\Microsoft.AspNetCore.Authorization.Policy.dll
 .\refs\Microsoft.AspNetCore.Components.Authorization.dll
 .\refs\Microsoft.AspNetCore.Components.dll
+.\refs\Microsoft.AspNetCore.Components.Endpoints.dll
 .\refs\Microsoft.AspNetCore.Components.Forms.dll
 .\refs\Microsoft.AspNetCore.Components.Server.dll
 .\refs\Microsoft.AspNetCore.Components.Web.dll
@@ -73,6 +73,8 @@
 .\refs\Microsoft.AspNetCore.Http.dll
 .\refs\Microsoft.AspNetCore.Http.Extensions.dll
 .\refs\Microsoft.AspNetCore.Http.Features.dll
+.\refs\Microsoft.AspNetCore.Http.Results.dll
+.\refs\Microsoft.AspNetCore.HttpLogging.dll
 .\refs\Microsoft.AspNetCore.HttpOverrides.dll
 .\refs\Microsoft.AspNetCore.HttpsPolicy.dll
 .\refs\Microsoft.AspNetCore.Identity.dll
@@ -92,8 +94,11 @@
 .\refs\Microsoft.AspNetCore.Mvc.RazorPages.dll
 .\refs\Microsoft.AspNetCore.Mvc.TagHelpers.dll
 .\refs\Microsoft.AspNetCore.Mvc.ViewFeatures.dll
+.\refs\Microsoft.AspNetCore.OutputCaching.dll
+.\refs\Microsoft.AspNetCore.RateLimiting.dll
 .\refs\Microsoft.AspNetCore.Razor.dll
 .\refs\Microsoft.AspNetCore.Razor.Runtime.dll
+.\refs\Microsoft.AspNetCore.RequestDecompression.dll
 .\refs\Microsoft.AspNetCore.ResponseCaching.Abstractions.dll
 .\refs\Microsoft.AspNetCore.ResponseCaching.dll
 .\refs\Microsoft.AspNetCore.ResponseCompression.dll
@@ -105,12 +110,15 @@
 .\refs\Microsoft.AspNetCore.Server.IISIntegration.dll
 .\refs\Microsoft.AspNetCore.Server.Kestrel.Core.dll
 .\refs\Microsoft.AspNetCore.Server.Kestrel.dll
+.\refs\Microsoft.AspNetCore.Server.Kestrel.Transport.NamedPipes.dll
+.\refs\Microsoft.AspNetCore.Server.Kestrel.Transport.Quic.dll
 .\refs\Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.dll
 .\refs\Microsoft.AspNetCore.Session.dll
 .\refs\Microsoft.AspNetCore.SignalR.Common.dll
 .\refs\Microsoft.AspNetCore.SignalR.Core.dll
 .\refs\Microsoft.AspNetCore.SignalR.dll
 .\refs\Microsoft.AspNetCore.SignalR.Protocols.Json.dll
+.\refs\Microsoft.AspNetCore.StaticAssets.dll
 .\refs\Microsoft.AspNetCore.StaticFiles.dll
 .\refs\Microsoft.AspNetCore.WebSockets.dll
 .\refs\Microsoft.AspNetCore.WebUtilities.dll
@@ -130,8 +138,11 @@
 .\refs\Microsoft.Extensions.Configuration.Xml.dll
 .\refs\Microsoft.Extensions.DependencyInjection.Abstractions.dll
 .\refs\Microsoft.Extensions.DependencyInjection.dll
+.\refs\Microsoft.Extensions.Diagnostics.Abstractions.dll
+.\refs\Microsoft.Extensions.Diagnostics.dll
 .\refs\Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll
 .\refs\Microsoft.Extensions.Diagnostics.HealthChecks.dll
+.\refs\Microsoft.Extensions.Features.dll
 .\refs\Microsoft.Extensions.FileProviders.Abstractions.dll
 .\refs\Microsoft.Extensions.FileProviders.Composite.dll
 .\refs\Microsoft.Extensions.FileProviders.Embedded.dll
@@ -157,6 +168,7 @@
 .\refs\Microsoft.Extensions.Options.DataAnnotations.dll
 .\refs\Microsoft.Extensions.Options.dll
 .\refs\Microsoft.Extensions.Primitives.dll
+.\refs\Microsoft.Extensions.Validation.dll
 .\refs\Microsoft.Extensions.WebEncoders.dll
 .\refs\Microsoft.JSInterop.dll
 .\refs\Microsoft.Net.Http.Headers.dll
@@ -188,6 +200,7 @@
 .\refs\System.Diagnostics.Contracts.dll
 .\refs\System.Diagnostics.Debug.dll
 .\refs\System.Diagnostics.DiagnosticSource.dll
+.\refs\System.Diagnostics.EventLog.dll
 .\refs\System.Diagnostics.FileVersionInfo.dll
 .\refs\System.Diagnostics.Process.dll
 .\refs\System.Diagnostics.StackTrace.dll
@@ -200,6 +213,8 @@
 .\refs\System.Drawing.Primitives.dll
 .\refs\System.Dynamic.Runtime.dll
 .\refs\System.Formats.Asn1.dll
+.\refs\System.Formats.Cbor.dll
+.\refs\System.Formats.Tar.dll
 .\refs\System.Globalization.Calendars.dll
 .\refs\System.Globalization.dll
 .\refs\System.Globalization.Extensions.dll
@@ -208,6 +223,7 @@
 .\refs\System.IO.Compression.FileSystem.dll
 .\refs\System.IO.Compression.ZipFile.dll
 .\refs\System.IO.dll
+.\refs\System.IO.FileSystem.AccessControl.dll
 .\refs\System.IO.FileSystem.dll
 .\refs\System.IO.FileSystem.DriveInfo.dll
 .\refs\System.IO.FileSystem.Primitives.dll
@@ -215,8 +231,10 @@
 .\refs\System.IO.IsolatedStorage.dll
 .\refs\System.IO.MemoryMappedFiles.dll
 .\refs\System.IO.Pipelines.dll
+.\refs\System.IO.Pipes.AccessControl.dll
 .\refs\System.IO.Pipes.dll
 .\refs\System.IO.UnmanagedMemoryStream.dll
+.\refs\System.Linq.AsyncEnumerable.dll
 .\refs\System.Linq.dll
 .\refs\System.Linq.Expressions.dll
 .\refs\System.Linq.Parallel.dll
@@ -231,8 +249,10 @@
 .\refs\System.Net.NetworkInformation.dll
 .\refs\System.Net.Ping.dll
 .\refs\System.Net.Primitives.dll
+.\refs\System.Net.Quic.dll
 .\refs\System.Net.Requests.dll
 .\refs\System.Net.Security.dll
+.\refs\System.Net.ServerSentEvents.dll
 .\refs\System.Net.ServicePoint.dll
 .\refs\System.Net.Sockets.dll
 .\refs\System.Net.WebClient.dll
@@ -261,6 +281,7 @@
 .\refs\System.Runtime.Extensions.dll
 .\refs\System.Runtime.Handles.dll
 .\refs\System.Runtime.InteropServices.dll
+.\refs\System.Runtime.InteropServices.JavaScript.dll
 .\refs\System.Runtime.InteropServices.RuntimeInformation.dll
 .\refs\System.Runtime.Intrinsics.dll
 .\refs\System.Runtime.Loader.dll
@@ -275,12 +296,14 @@
 .\refs\System.Security.Cryptography.Algorithms.dll
 .\refs\System.Security.Cryptography.Cng.dll
 .\refs\System.Security.Cryptography.Csp.dll
+.\refs\System.Security.Cryptography.dll
 .\refs\System.Security.Cryptography.Encoding.dll
+.\refs\System.Security.Cryptography.OpenSsl.dll
+.\refs\System.Security.Cryptography.Pkcs.dll
 .\refs\System.Security.Cryptography.Primitives.dll
 .\refs\System.Security.Cryptography.X509Certificates.dll
 .\refs\System.Security.Cryptography.Xml.dll
 .\refs\System.Security.dll
-.\refs\System.Security.Permissions.dll
 .\refs\System.Security.Principal.dll
 .\refs\System.Security.Principal.Windows.dll
 .\refs\System.Security.SecureString.dll
@@ -292,9 +315,11 @@
 .\refs\System.Text.Encodings.Web.dll
 .\refs\System.Text.Json.dll
 .\refs\System.Text.RegularExpressions.dll
+.\refs\System.Threading.AccessControl.dll
 .\refs\System.Threading.Channels.dll
 .\refs\System.Threading.dll
 .\refs\System.Threading.Overlapped.dll
+.\refs\System.Threading.RateLimiting.dll
 .\refs\System.Threading.Tasks.Dataflow.dll
 .\refs\System.Threading.Tasks.dll
 .\refs\System.Threading.Tasks.Extensions.dll
@@ -308,7 +333,6 @@
 .\refs\System.Web.dll
 .\refs\System.Web.HttpUtility.dll
 .\refs\System.Windows.dll
-.\refs\System.Windows.Extensions.dll
 .\refs\System.Xml.dll
 .\refs\System.Xml.Linq.dll
 .\refs\System.Xml.ReaderWriter.dll
@@ -321,8 +345,6 @@
 .\refs\WindowsBase.dll
 .\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
 .\ru\Microsoft.CodeAnalysis.resources.dll
-.\runtimes\win\lib\netcoreapp3.1\System.Diagnostics.EventLog.dll
-.\runtimes\win\lib\netcoreapp3.1\System.Diagnostics.EventLog.Messages.dll
 .\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
 .\tr\Microsoft.CodeAnalysis.resources.dll
 .\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll

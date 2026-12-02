@@ -1,7 +1,5 @@
-@using RazorLight
 @using GriffinPlus.LicenseCollector
-@using System.Collections.Generic
-@inherits RazorLight.TemplatePage<List<PackageLicenseInfo>>
+@using System.Net
 Third Party Libraries
 ========================================
 
@@ -26,7 +24,7 @@ https://github.com/griffinplus/PreBuildWizard
 
 -----------------------------------------------------------------------------------------------------------------------
 @{
-foreach (PackageLicenseInfo license in Model)
+foreach (PackageLicenseInfo license in Model.Licenses)
     {
 @:-----------------------------------------------------------------------------------------------------------------------
         @license.ToString()
